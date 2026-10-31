@@ -86,7 +86,7 @@ export function FretboardDiagram({ diagram, onChange, exportRef }: Props) {
       )}
 
       {diagram.showStringLabels &&
-        diagram.tuning.map((note, s) => (
+        Array.from({ length: diagram.numStrings }, (_, s) => (
           <text
             key={`string-label-${s}`}
             x={LAYOUT.paddingLeft - 14}
@@ -95,7 +95,7 @@ export function FretboardDiagram({ diagram, onChange, exportRef }: Props) {
             className="string-label"
             fill="var(--text-muted)"
           >
-            {note}
+            {diagram.tuning[diagram.numStrings - 1 - s]}
           </text>
         ))}
 
